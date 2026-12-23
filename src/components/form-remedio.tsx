@@ -5,7 +5,7 @@ import { Camera, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
-import { banco, novoId } from "@/lib/banco";
+import { gravar, novoId } from "@/lib/banco";
 import { horariosAtuais, mudarHorarios } from "@/lib/doses";
 import { reduzirFoto } from "@/lib/foto";
 import { COR_HEX, UNIDADE_ROTULO } from "@/lib/textos";
@@ -44,7 +44,7 @@ export function FormRemedio({ remedio, aoSalvar }: { remedio?: Remedio; aoSalvar
   const salvar = handleSubmit(async ({ horarios, ...v }) => {
     setErroGeral("");
     try {
-      await banco.remedios.put({
+      await gravar("remedios", {
         ...remedio, ...v, id: remedio?.id ?? novoId(), foto, audio,
         vigencias: mudarHorarios(remedio?.vigencias ?? [], horarios.map((h) => h.hora), agoraLocal()),
       });

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { usePainel } from "@/components/dados-painel";
 import { ListaEventos } from "@/components/lista-eventos";
 import { Botao, Campo, estiloCampo, Vazio } from "@/components/ui";
-import { banco, registrarEvento } from "@/lib/banco";
+import { apagar, gravar, registrarEvento } from "@/lib/banco";
 import { EVENTO } from "@/lib/textos";
 import type { TipoEvento } from "@/lib/tipos";
 
@@ -31,7 +31,7 @@ export default function Diario() {
         <Botao type="submit" className="justify-self-start max-sm:w-full">Anotar</Botao>
       </form>
       <section className="mt-10" aria-labelledby="registros"><h2 id="registros" className="mb-4 text-2xl">Registros</h2>
-        {eventos.length ? <ListaEventos eventos={eventos} aoApagar={async (e) => { await banco.eventos.delete(e.id); toast("Registro apagado", { action: { label: "Desfazer", onClick: () => void banco.eventos.put(e) } }); }} />
+        {eventos.length ? <ListaEventos eventos={eventos} aoApagar={async (e) => { await apagar("eventos", e.id); toast("Registro apagado", { action: { label: "Desfazer", onClick: () => void gravar("eventos", e) } }); }} />
           : <Vazio titulo="Nada anotado ainda">Quando {pessoa.nome} tocar em um rosto para dizer como está, o registro também aparece aqui.</Vazio>}</section>
     </>
   );

@@ -7,7 +7,7 @@ import { FormRemedio } from "@/components/form-remedio";
 import { ImagemRemedio } from "@/components/remedio";
 import { Botao, Janela, Vazio } from "@/components/ui";
 import { useTemVozPt } from "@/lib/ganchos";
-import { banco } from "@/lib/banco";
+import { gravar } from "@/lib/banco";
 import { horariosAtuais } from "@/lib/doses";
 import { quantidade } from "@/lib/textos";
 import { agoraLocal } from "@/lib/tempo";
@@ -40,8 +40,8 @@ export default function Remedios() {
       <Janela aberta={!!parar} aoMudar={(v) => !v && setParar(null)} titulo={`Parar ${parar?.nome ?? ""}?`} descricao="O remédio sai da agenda a partir de agora, e o histórico continua no resumo da consulta. Só pare um tratamento com orientação do médico.">
         <div className="flex flex-wrap justify-end gap-2"><Botao variante="secundario" onClick={() => setParar(null)}>Manter</Botao>
           <Botao variante="perigo" onClick={async () => {
-            const r = parar!; await banco.remedios.update(r.id, { encerradoEm: agoraLocal() }); setParar(null);
-            toast(`${r.nome} saiu da agenda`, { action: { label: "Desfazer", onClick: () => void banco.remedios.update(r.id, { encerradoEm: undefined }) } });
+            const r = parar!; await gravar("remedios", { ...r, encerradoEm: agoraLocal() }); setParar(null);
+            toast(`${r.nome} saiu da agenda`, { action: { label: "Desfazer", onClick: () => void gravar("remedios", { ...r, encerradoEm: undefined }) } });
           }}>Parar remédio</Botao></div>
       </Janela>
     </>
