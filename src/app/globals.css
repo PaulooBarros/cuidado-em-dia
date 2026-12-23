@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Tokens. A base é neutra; a cor vem do período do dia e sempre acompanha ícone e texto. */
+@theme {
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --color-tinta: #171a2b;
+  --color-suave: #545a70;
+  --color-linha: #d9dbe3;
+  --color-campo: #787e94;
+  --color-fundo: #f6f6f8;
+  --color-manha: #ffd34d;
+  --color-tarde: #ffa06b;
+  --color-noite: #1c2b63;
+  --color-certo: #0b6b3a;
+  --color-alerta: #a3300b;
+  --color-alerta-fundo: #fff0e8;
+  --color-urgente: #b3141b;
+  --color-foco: #1d5fe0;
+  --radius-controle: 12px;
+  --radius-painel: 20px;
+  --radius-toque: 32px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@layer base {
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-fundo text-tinta text-[1.0625rem] leading-normal antialiased; }
+  h1, h2, h3 { @apply font-bold tracking-[-0.02em] text-balance; line-height: 1.12; }
+  button, label, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--anel, var(--color-foco)); outline-offset: 3px; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+@utility periodo-manha { background: var(--color-manha); color: var(--color-tinta); --anel: var(--color-tinta); }
+@utility periodo-tarde { background: var(--color-tarde); color: var(--color-tinta); --anel: var(--color-tinta); }
+@utility periodo-noite { background: var(--color-noite); color: #fff; --anel: #fff; }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media print {
+  body { background: #fff; font-size: 10pt; line-height: 1.35; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  @page { margin: 14mm; }
 }
