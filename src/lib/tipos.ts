@@ -37,10 +37,12 @@ export type Marcacao = {
   previstaPara: Momento;
   marcadaEm: Momento;
   por: "pessoa" | "familia";
+  /** Nome de quem registrou. Vem do servidor, só existe com a família conectada. */
+  autor?: string;
 };
 
 export type TipoEvento = "sentimento" | "pressao" | "glicemia" | "observacao";
-export type Evento = { id: string; em: Momento; tipo: TipoEvento; texto: string; por: "pessoa" | "familia" };
+export type Evento = { id: string; em: Momento; tipo: TipoEvento; texto: string; por: "pessoa" | "familia"; autor?: string };
 export type Pergunta = { id: string; texto: string; criadaEm: Momento };
 
 export type Situacao = "marcada" | "agora" | "depois" | "nao_marcada";

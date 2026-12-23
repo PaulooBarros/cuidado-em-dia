@@ -2,7 +2,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { banco } from "@/lib/banco";
+import { gravar } from "@/lib/banco";
 import type { Pessoa } from "@/lib/tipos";
 import { Botao, Campo, estiloCampo } from "./ui";
 
@@ -18,7 +18,7 @@ export function FormPessoa({ pessoa, acao, aoSalvar }: { pessoa?: Pessoa; acao: 
   });
   return (
     <form noValidate className="grid gap-6" onSubmit={handleSubmit(async (v) => {
-      try { await banco.pessoa.put({ id: "principal", exemplo: pessoa?.exemplo ?? false, ...v }); aoSalvar(); }
+      try { await gravar("pessoa", { id: "principal", exemplo: pessoa?.exemplo ?? false, ...v }); aoSalvar(); }
       catch { setError("root", { message: "Não foi possível salvar neste navegador. Saia do modo anônimo e tente de novo." }); }
     })}>
       <Campo rotulo="Nome de quem você cuida" erro={errors.nome?.message}>{(p) => <input {...p} {...register("nome")} autoComplete="off" className={estiloCampo} />}</Campo>

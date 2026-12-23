@@ -22,12 +22,12 @@ export function SeloPeriodo({ periodo }: { periodo: Periodo }) {
 
 type Visual = Pick<Remedio, "unidade" | "cor" | "foto" | "quantidade">;
 function Desenho({ unidade, cor, className }: Pick<Visual, "unidade" | "cor"> & { className?: string }) {
-  const p = { stroke: "#171a2b", strokeWidth: 2, strokeLinejoin: "round" as const };
+  const p = { stroke: "var(--color-tinta)", strokeWidth: 2, strokeLinejoin: "round" as const };
   const c = COR_HEX[cor];
   return (
     <svg viewBox="0 0 60 60" className={className} aria-hidden>
       {unidade === "capsula" && <g transform="rotate(-35 30 30)"><rect x="4" y="18" width="52" height="24" rx="12" fill="#fff" {...p} /><path d="M30 18H16a12 12 0 0 0 0 24h14z" fill={c} {...p} /></g>}
-      {unidade === "comprimido" && <><ellipse cx="30" cy="34" rx="24" ry="17" fill="#171a2b" /><ellipse cx="30" cy="29" rx="24" ry="17" fill={c} {...p} /><path d="M14 35 46 23" {...p} /></>}
+      {unidade === "comprimido" && <><ellipse cx="30" cy="34" rx="24" ry="17" fill="var(--color-tinta)" /><ellipse cx="30" cy="29" rx="24" ry="17" fill={c} {...p} /><path d="M14 35 46 23" {...p} /></>}
       {unidade === "gota" && <path d="M30 6c9 14 16 21 16 31a16 16 0 0 1-32 0C14 27 21 20 30 6z" fill={c} {...p} />}
       {unidade === "ml" && <><path d="M14 14h32l-4 40H18z" fill="#fff" {...p} /><path d="M16 32h28l-2 22H18z" fill={c} {...p} /></>}
     </svg>
