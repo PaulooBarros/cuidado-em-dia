@@ -13,7 +13,7 @@ import { agoraLocal, dataCurta, diaDe, ultimosDias } from "@/lib/tempo";
 const PERIODOS = [7, 14, 30];
 
 export default function Consulta() {
-  const { pessoa, remedios, marcacoes, eventos, perguntas, agora } = usePainel();
+  const { pessoa, remedios, marcacoes, eventos, perguntas, agora, podeEditar } = usePainel();
   const [n, setN] = useState(7);
   const [nova, setNova] = useState("");
   const dias = ultimosDias(diaDe(agora), n);
@@ -39,8 +39,8 @@ export default function Consulta() {
 
       <section aria-labelledby="perguntas"><h2 id="perguntas" className="mb-3 text-2xl print:text-xl">Perguntas para o médico</h2>
         {perguntas.length ? <ul>{perguntas.map((p) => <li key={p.id} className="flex items-start justify-between gap-3 border-t border-linha py-3 print:py-1.5"><span className="[overflow-wrap:anywhere]">{p.texto}</span>
-          <button type="button" aria-label={`Apagar pergunta: ${p.texto}`} onClick={() => void apagar("perguntas", p.id)} className="grid size-11 shrink-0 place-items-center rounded-controle text-suave hover:bg-linha/60 print:hidden"><Trash2 aria-hidden className="size-5" /></button></li>)}</ul> : <p className="text-suave">Nenhuma pergunta anotada.</p>}
-        <form onSubmit={adicionar} className="mt-3 flex flex-wrap items-end gap-2 print:hidden"><div className="min-w-56 flex-1"><Campo rotulo="Nova pergunta">{(p) => <input {...p} value={nova} maxLength={300} onChange={(e) => setNova(e.target.value)} className={estiloCampo} />}</Campo></div><Botao type="submit" variante="secundario">Adicionar</Botao></form>
+          {podeEditar && <button type="button" aria-label={`Apagar pergunta: ${p.texto}`} onClick={() => void apagar("perguntas", p.id)} className="grid size-11 shrink-0 place-items-center rounded-controle text-suave hover:bg-linha/60 print:hidden"><Trash2 aria-hidden className="size-5" /></button>}</li>)}</ul> : <p className="text-suave">Nenhuma pergunta anotada.</p>}
+        {podeEditar && <form onSubmit={adicionar} className="mt-3 flex flex-wrap items-end gap-2 print:hidden"><div className="min-w-56 flex-1"><Campo rotulo="Nova pergunta">{(p) => <input {...p} value={nova} maxLength={300} onChange={(e) => setNova(e.target.value)} className={estiloCampo} />}</Campo></div><Botao type="submit" variante="secundario">Adicionar</Botao></form>}
       </section>
 
       <section aria-labelledby="uso"><h2 id="uso" className="text-2xl print:text-xl">Doses marcadas</h2>
@@ -60,7 +60,7 @@ export default function Consulta() {
       </section>
 
       <section aria-labelledby="sintomas"><h2 id="sintomas" className="mb-3 text-2xl print:text-xl">Sintomas e medidas</h2>
-        {recentes.length ? <ListaEventos eventos={recentes} /> : <p className="text-suave">Nada anotado neste período.</p>}</section>
+        {recentes.length ? <ListaEventos eventos={recentes} nome={pessoa.nome} /> : <p className="text-suave">Nada anotado neste período.</p>}</section>
       <p className="text-base text-suave">Registros feitos por {pessoa.nome} e pela família. Este resumo não faz diagnóstico.</p>
     </div>
   );

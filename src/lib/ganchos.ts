@@ -3,6 +3,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { banco } from "./banco";
 import { agoraLocal } from "./tempo";
+import { assinarEstado, lerEstado } from "./sincronia";
 import { temVozPt } from "./voz";
 
 function assinarRelogio(avisar: () => void) {
@@ -24,14 +25,17 @@ export const useTemVozPt = () => useSyncExternalStore(assinarVozes, temVozPt, ()
 /** `undefined` enquanto carrega. */
 export function useDados() {
   return useLiveQuery(async () => {
-    const [pessoa, remedios, marcacoes, eventos, perguntas] = await Promise.all([
+    const [pessoa, remedios, marcacoes, eventos, perguntas, conexao] = await Promise.all([
       banco.pessoa.get("principal"), banco.remedios.toArray(), banco.marcacoes.toArray(),
-      banco.eventos.orderBy("em").reverse().toArray(), banco.perguntas.orderBy("criadaEm").toArray(),
+      banco.eventos.orderBy("em").reverse().toArray(), banco.perguntas.orderBy("criadaEm").toArray(), banco.conexao.get("atual"),
     ]);
-    return { pessoa: pessoa ?? null, remedios, marcacoes, eventos, perguntas };
+    return { pessoa: pessoa ?? null, remedios, marcacoes, eventos, perguntas, conexao: conexao ?? null };
   });
 }
 export type Dados = NonNullable<ReturnType<typeof useDados>>;
+
+export const useEstadoSync = () => useSyncExternalStore(assinarEstado, lerEstado, () => "parado" as const);
+export const usePendentes = () => useLiveQuery(() => banco.fila.count()) ?? 0;
 
 /** Endereço temporário para uma foto guardada, liberado ao sair da tela. */
 export function useUrlDoBlob(blob?: Blob) {

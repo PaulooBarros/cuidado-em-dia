@@ -13,14 +13,14 @@ const RECURSOS = [
 export default function Inicio() {
   return (
     <>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><Marca /><Link href="/painel" className="inline-flex min-h-12 items-center font-bold underline-offset-4 hover:underline">Abrir painel</Link></header>
+      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"><Marca /><Link href="/entrar" className="inline-flex min-h-12 items-center font-bold underline-offset-4 hover:underline">Entrar</Link></header>
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-10">
           <div>
             <h1 className="text-[2.75rem] tracking-[-0.035em] sm:text-6xl lg:text-7xl">Tomar o remédio certo, mesmo sem saber ler.</h1>
             <p className="mt-6 max-w-[34rem] text-xl text-suave">Você cadastra os remédios de quem cuida. A pessoa vê a imagem, ouve a sua voz e toca no verde quando tomou.</p>
             <div className="mt-8 flex flex-wrap gap-3"><Link href="/comecar" className={estiloBotao()}>Cadastrar remédios</Link><BotaoExemplo /></div>
-            <p className="mt-5 text-base text-suave">Sem criar conta. Os dados ficam só neste aparelho.</p>
+            <p className="mt-5 text-base text-suave">Comece sem conta. Crie uma só quando quiser conectar a família.</p>
           </div>
           <Demonstracao />
         </section>

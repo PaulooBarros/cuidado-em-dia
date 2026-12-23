@@ -40,7 +40,7 @@ export const pedidoSync = z.object({
 });
 export type Mudanca = { tabela: Tabela; id: string; dados: unknown; alteradoEm: string };
 export type Recebida = { tabela: Tabela; id: string; dados: unknown; autor: string };
-export type RespostaSync = { cursor: number; mais: boolean; mudancas: Recebida[]; recusadas: number };
+export type RespostaSync = { cursor: number; mais: boolean; mudancas: Recebida[]; recusadas: number; papel: Papel | null };
 
 export type Autor = { modo: "aparelho" } | { modo: "membro"; papel: Papel };
 

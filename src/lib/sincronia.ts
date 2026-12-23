@@ -4,7 +4,7 @@ import { apagarTudo, banco, quandoMudar, tabelasDeDados, type Conexao } from "./
 import { desempacotar, empacotar } from "./midia";
 import { TABELAS, type Mudanca, type Recebida, type RespostaSync } from "./protocolo";
 
-export type EstadoSync = "parado" | "enviando" | "em_dia" | "sem_internet" | "falhou" | "desconectado";
+export type EstadoSync = "parado" | "enviando" | "em_dia" | "sem_internet" | "falhou" | "sem_sessao" | "desconectado";
 let estado: EstadoSync = "parado";
 const ouvintes = new Set<() => void>();
 export const lerEstado = () => estado;
@@ -38,7 +38,7 @@ async function aplicar(r: RespostaSync, enviadas: Mudanca[]) {
       if (await banco.fila.get(`${m.tabela}/${m.id}`)) continue;
       await (m.dados === null ? banco.table(m.tabela).delete(m.id) : banco.table(m.tabela).put(paraLocal(m)));
     }
-    await banco.conexao.update("atual", { cursor: r.cursor });
+    await banco.conexao.update("atual", { cursor: r.cursor, papel: r.papel });
   });
 }
 function paraLocal(m: Recebida) {
@@ -71,7 +71,7 @@ export function sincronizar(): Promise<void> {
     } catch (e) {
       const status = e instanceof ErroApi ? e.status : -1;
       if (status === 403) { await apagarTudo(); mudarEstado("desconectado"); } // acesso removido: os dados saem do aparelho
-      else mudarEstado(status === 0 ? "sem_internet" : "falhou");
+      else mudarEstado(status === 401 ? "sem_sessao" : status === 0 ? "sem_internet" : "falhou");
     } finally { rodando = null; }
   })();
   return rodando;

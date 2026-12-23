@@ -23,7 +23,7 @@ export const POST = rota(async (req) => {
     const token = novoSegredo();
     await c.query("insert into app.aparelhos (familia_id, token_hash) values ($1, $2)", [familiaId, resumo(token)]);
     const res = NextResponse.json({ familiaId });
-    res.cookies.set(COOKIE_APARELHO, token, { httpOnly: true, sameSite: "lax", secure: new URL(req.url).protocol === "https:", path: "/api", maxAge: 60 * 60 * 24 * 365 });
+    res.cookies.set(COOKIE_APARELHO, token, { httpOnly: true, sameSite: "lax", secure: process.env.BETTER_AUTH_URL?.startsWith("https:") ?? true, path: "/api", maxAge: 60 * 60 * 24 * 365 });
     return res;
   });
 });

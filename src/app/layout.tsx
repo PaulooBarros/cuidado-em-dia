@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Atkinson_Hyperlegible_Next } from "next/font/google";
 import { Toaster } from "sonner";
+import { RegistrarSw } from "@/components/registrar-sw";
+import { Sincronizador } from "@/components/sincronizador";
 import "./globals.css";
 
 const atkinson = Atkinson_Hyperlegible_Next({ variable: "--font-atkinson", subsets: ["latin"], adjustFontFallback: false });
@@ -16,6 +18,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={atkinson.variable}>
       <body>
         {children}
+        <Sincronizador />
+        <RegistrarSw />
         <Toaster position="top-center" toastOptions={{ duration: 7000, style: { fontFamily: "inherit", fontSize: "1rem" } }} />
       </body>
     </html>

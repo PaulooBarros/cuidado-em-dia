@@ -3,6 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "preparar": "supabase start && node scripts/preparar-env.mjs && node scripts/gerar-vapid.mjs",
+    "avisos": "node --env-file=.env.local scripts/avisos-local.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

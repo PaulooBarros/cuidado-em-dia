@@ -54,7 +54,7 @@ export async function sincronizar(a: Acesso, cursor: number, mudancas: Mudanca[]
           [a.familiaId, devolver.map((d) => d.tabela), devolver.map((d) => d.id), visiveis])).rows
       : [];
     return {
-      cursor: mais ? Number(pagina.at(-1)!.versao) : versao, mais, recusadas,
+      cursor: mais ? Number(pagina.at(-1)!.versao) : versao, mais, recusadas, papel: a.modo === "membro" ? a.papel : null,
       mudancas: [...pagina, ...corretas].map((l) => ({ tabela: l.tabela, id: l.id, dados: l.dados, autor: l.autor_nome })),
     };
   });

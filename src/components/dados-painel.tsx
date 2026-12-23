@@ -1,14 +1,15 @@
 "use client";
 import clsx from "clsx";
-import { CalendarCheck, ClipboardList, NotebookPen, Pill, Settings } from "lucide-react";
+import { CalendarCheck, ClipboardList, NotebookPen, Pill, Settings, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useAgora, useDados, type Dados } from "@/lib/ganchos";
 import type { Momento, Pessoa } from "@/lib/tipos";
+import { SituacaoSync } from "./sincronizador";
 import { Carregando, Marca } from "./ui";
 
-type Contexto = Dados & { pessoa: Pessoa; agora: Momento };
+type Contexto = Dados & { pessoa: Pessoa; agora: Momento; podeEditar: boolean };
 const Ctx = createContext<Contexto | null>(null);
 export function usePainel() {
   const c = useContext(Ctx);
@@ -17,7 +18,7 @@ export function usePainel() {
 }
 const MENU = [
   ["/painel", "Hoje", CalendarCheck], ["/painel/remedios", "Remédios", Pill],
-  ["/painel/diario", "Diário", NotebookPen], ["/painel/consulta", "Consulta", ClipboardList],
+  ["/painel/diario", "Diário", NotebookPen], ["/painel/consulta", "Consulta", ClipboardList], ["/painel/familia", "Família", Users],
 ] as const;
 
 export function Painel({ children }: { children: ReactNode }) {
@@ -26,7 +27,12 @@ export function Painel({ children }: { children: ReactNode }) {
   const dados = useDados();
   const agora = useAgora();
   const semCadastro = dados && !dados.pessoa;
-  useEffect(() => { if (semCadastro) rota.replace("/comecar"); }, [semCadastro, rota]);
+  const aparelho = dados?.conexao?.modo === "aparelho";
+  const baixando = !!dados?.conexao && !dados.pessoa;
+  useEffect(() => {
+    if (aparelho) rota.replace("/pessoa");
+    else if (semCadastro && !baixando) rota.replace("/comecar");
+  }, [aparelho, semCadastro, baixando, rota]);
 
   const item = (ativo: boolean) => clsx(
     "flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 rounded-controle text-sm lg:min-h-12 lg:flex-none lg:flex-row lg:justify-start lg:gap-3 lg:px-3.5 lg:text-[1.0625rem]",
@@ -42,8 +48,9 @@ export function Painel({ children }: { children: ReactNode }) {
         <Link href="/painel/ajustes" aria-current={caminho === "/painel/ajustes" ? "page" : undefined} className={clsx(item(caminho === "/painel/ajustes"), "!flex-none max-lg:size-12 lg:mt-auto")}><Settings aria-hidden className="size-6" /><span className="max-lg:sr-only">Ajustes</span></Link>
       </aside>
       <main id="conteudo" tabIndex={-1} className="mx-auto w-full max-w-3xl px-5 pb-32 pt-7 outline-none lg:py-12 print:max-w-none print:p-0">
-        {dados?.pessoa && agora ? (
-          <Ctx value={{ ...dados, pessoa: dados.pessoa, agora }}>
+        {dados?.pessoa && agora && !aparelho ? (
+          <Ctx value={{ ...dados, pessoa: dados.pessoa, agora, podeEditar: dados.conexao?.papel !== "leitor" }}>
+            <SituacaoSync />
             {dados.pessoa.exemplo && <p className="mb-6 text-base text-suave print:mb-2">Dados fictícios de demonstração. <Link href="/painel/ajustes" className="inline-block py-1 underline underline-offset-4 print:hidden">Começar do zero</Link></p>}
             {children}
           </Ctx>
