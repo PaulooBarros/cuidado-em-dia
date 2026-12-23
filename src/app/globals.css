@@ -3,19 +3,20 @@
 /* Tokens. A base é neutra; a cor vem do período do dia e sempre acompanha ícone e texto. */
 @theme {
   --font-sans: var(--font-atkinson), system-ui, sans-serif;
-  --color-tinta: #171a2b;
-  --color-suave: #545a70;
-  --color-linha: #d9dbe3;
-  --color-campo: #787e94;
-  --color-fundo: #f6f6f8;
-  --color-manha: #ffd34d;
-  --color-tarde: #ffa06b;
-  --color-noite: #1c2b63;
+  --color-tinta: #26141f;
+  --color-tinta-clara: #46303d;
+  --color-suave: #66535f;
+  --color-linha: #e4dadd;
+  --color-campo: #8a7682;
+  --color-fundo: #faf7f7;
+  --color-manha: #ffd8c7;
+  --color-tarde: #f59a8b;
+  --color-noite: #4a1f3f;
   --color-certo: #0b6b3a;
   --color-alerta: #a3300b;
   --color-alerta-fundo: #fff0e8;
   --color-urgente: #b3141b;
-  --color-foco: #1d5fe0;
+  --color-foco: #8a2c6b;
   --radius-controle: 12px;
   --radius-painel: 20px;
   --radius-toque: 32px;

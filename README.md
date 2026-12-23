@@ -31,7 +31,7 @@ Abra http://localhost:3000 e toque em **Ver painel de exemplo**.
 
 ## Design
 
-- **Cor:** base neutra. Amarelo, laranja e azul indicam manhã, tarde e noite, sempre com ícone e texto junto.
+- **Cor:** base neutra. Pêssego, coral e ameixa indicam manhã, tarde e noite, sempre com ícone e texto junto.
 - **Fonte:** Atkinson Hyperlegible Next, criada pelo Braille Institute para baixa visão.
 - **Toque:** botões da tela da pessoa têm pelo menos 64 px. No painel, as ações têm pelo menos 44 px.
 - **Acessibilidade:** os testes rodam o axe com regras WCAG 2.2 AA. Ferramenta automática não encontra tudo: falta testar com leitor de tela e com pessoas.

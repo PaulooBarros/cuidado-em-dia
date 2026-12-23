@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: { default: "Cuidado em dia", template: "%s | Cuidado em dia" },
   description: "Remédios com foto, cor e voz para quem não lê. Registros organizados para a família e para a consulta.",
 };
-export const viewport: Viewport = { themeColor: "#f6f6f8" };
+export const viewport: Viewport = { themeColor: "#faf7f7" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
