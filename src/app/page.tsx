@@ -35,7 +35,7 @@ export default function Inicio() {
             <p className="mt-6 max-w-[34rem] text-xl">Confundir as duas coisas pode levar a uma dose repetida. Por isso o painel separa o que sabe do que não sabe, e lembra você de perguntar antes.</p></div>
           <ul className="rounded-painel bg-white px-6 text-tinta">
             <li className="flex items-center justify-between gap-4 border-b border-linha py-5"><p><strong>Losartana</strong> 50 mg<br /><span className="text-base text-suave">08:00</span></p><strong className="flex items-center gap-1 text-certo"><Check aria-hidden className="size-5" /><span className="max-sm:sr-only">Marcada às</span> 08:06</strong></li>
-            <li className="flex items-center justify-between gap-4 border-b border-linha py-5"><p><strong>Metformina</strong> 850 mg<br /><span className="text-base text-suave">12:00</span></p><strong className="text-alerta">Não marcada</strong></li>
+            <li className="flex items-center justify-between gap-4 border-b border-linha py-5"><p><strong>Metformina</strong> 850 mg<br /><span className="text-base text-suave">12:00</span></p><strong className="shrink-0 text-alerta">Não marcada</strong></li>
             <li className="flex items-center justify-between gap-4 py-5"><p><strong>Sinvastatina</strong> 20 mg<br /><span className="text-base text-suave">20:00</span></p><span className="text-suave">Mais tarde</span></li>
           </ul>
         </div></section>
