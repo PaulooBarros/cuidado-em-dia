@@ -99,17 +99,17 @@ test("guarda a foto do remédio", async ({ page }) => {
   expect(await page.locator("main li img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
 });
 
-test("páginas passam na verificação de acessibilidade", async ({ page }) => {
-  await page.goto("/");
-  await conferir(page);
-  await abrirExemplo(page);
-  await conferir(page);
-  for (const [rota, titulo] of [["remedios", "Remédios"], ["diario", "Diário"], ["consulta", "Resumo para a consulta"], ["ajustes", "Ajustes"]]) {
-    await page.goto(`/painel/${rota}`);
+for (const [rota, titulo] of [
+  ["/", /Tomar o remédio certo/], ["/painel", /doses para tomar agora/], ["/painel/remedios", "Remédios"],
+  ["/painel/diario", "Diário"], ["/painel/consulta", "Resumo para a consulta"], ["/painel/ajustes", "Ajustes"],
+] as const) {
+  test(`acessibilidade de ${rota}`, async ({ page }) => {
+    await abrirExemplo(page);
+    await page.goto(rota);
     await expect(page.getByRole("heading", { level: 1, name: titulo })).toBeVisible();
     await conferir(page);
-  }
-});
+  });
+}
 
 test("grava e guarda a voz da família", async ({ page }) => {
   await abrirExemplo(page);

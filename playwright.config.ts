@@ -3,7 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e",
   fullyParallel: true,
-  workers: 4,
+  workers: process.env.CI ? 2 : 4,
   timeout: 20_000,
   // Usa o Chrome instalado, sem baixar outro navegador.
   use: { channel: "chrome", permissions: ["microphone"], launchOptions: { args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"] }, baseURL: "http://127.0.0.1:3210", locale: "pt-BR", timezoneId: "America/Maceio", trace: "retain-on-failure" },
